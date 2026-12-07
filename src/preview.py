@@ -6,7 +6,6 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 from PIL import Image, ImageOps
-import pillow_heif
 
 try:
     import pymupdf as fitz  # PyMuPDF 2.x
@@ -33,8 +32,14 @@ try:
 except (ImportError, ValueError):
     from logger import logger
 
-# Register HEIF opener for Pillow
-pillow_heif.register_heif_opener()
+# Register HEIF opener for Pillow (gracefully degrade if OS policy blocks unsigned DLL)
+try:
+    import pillow_heif
+    pillow_heif.register_heif_opener()
+    HAS_HEIF = True
+except (ImportError, OSError) as _heif_err:
+    HAS_HEIF = False
+    logger.warning(f"HEIF opener registration skipped: {_heif_err}")
 
 
 class PreviewManager:
@@ -149,6 +154,9 @@ class PreviewManager:
                         pdf = pdfium.PdfDocument(path_str)
                         count = max(1, len(pdf))
                         pdf.close()
+                elif suffix in (".heic", ".heif") and not HAS_HEIF:
+                    self._record_error(path_str, mtime, "HEIC/HEIF レンダリングエンジンが利用できません")
+                    return 1
                 else:
                     with Image.open(path_str) as img:
                         count = max(1, getattr(img, "n_frames", 1))
@@ -222,6 +230,9 @@ class PreviewManager:
                     else:
                         self._record_error(path_str, mtime, "PDF レンダリングエンジンが利用できません")
                         return None
+                elif suffix in (".heic", ".heif") and not HAS_HEIF:
+                    self._record_error(path_str, mtime, "HEIC/HEIF レンダリングエンジンが利用できません")
+                    return None
                 else:
                     with Image.open(path_str) as orig_img:
                         n_frames = getattr(orig_img, "n_frames", 1)
