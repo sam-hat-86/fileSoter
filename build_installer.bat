@@ -6,6 +6,8 @@ if exist "dist\DataSorter.exe" (
     echo [INFO] 既存の dist\DataSorter.exe から日本語インストーラを生成します...
     if exist ".\venv\Scripts\python.exe" (
         .\venv\Scripts\python.exe build.py --profile installer_only %*
+    ) else if exist ".\.venv\Scripts\python.exe" (
+        .\.venv\Scripts\python.exe build.py --profile installer_only %*
     ) else (
         python build.py --profile installer_only %*
     )
@@ -13,6 +15,8 @@ if exist "dist\DataSorter.exe" (
     echo [INFO] dist\DataSorter.exe が存在しないため、商用リリースフルビルドを実行します...
     if exist ".\venv\Scripts\python.exe" (
         .\venv\Scripts\python.exe build.py --profile release %*
+    ) else if exist ".\.venv\Scripts\python.exe" (
+        .\.venv\Scripts\python.exe build.py --profile release %*
     ) else (
         python build.py --profile release %*
     )

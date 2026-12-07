@@ -116,7 +116,8 @@ def find_iscc_executable() -> Optional[Path]:
 
 def get_python_executable() -> str:
     """Return virtualenv python executable if present, else current sys.executable."""
-    venv_py = PROJECT_ROOT / "venv" / "Scripts" / "python.exe"
-    if venv_py.exists():
-        return str(venv_py)
+    for venv_dir in ("venv", ".venv"):
+        venv_py = PROJECT_ROOT / venv_dir / "Scripts" / "python.exe"
+        if venv_py.exists():
+            return str(venv_py)
     return sys.executable
