@@ -88,6 +88,7 @@ python build.py --bump patch --profile release
 ```
 
 ### 2. 日本語インストーラ (`DataSorter_Setup.exe`) の仕様
+
 - **インストール先**: `%LOCALAPPDATA%\sam-hat-86\DataSorter`（管理者権限不要）
 - **スタートメニュー**: `sam-hat-86\データ仕分け`
 - **安全機構**: 起動中アプリの自動検知（`AppMutex`）、アンインストール時の設定・履歴データ保持／削除選択ダイアログ搭載。
