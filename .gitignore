@@ -1,3 +1,42 @@
-/.datasorter
-/nuitka-crash-report.xml
-/venv
+# DataSorter local cache & state
+/.datasorter/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+/venv/
+/.venv/
+env/
+
+# Build & Release artifacts (Nuitka / Inno Setup)
+/dist/
+/build/
+*.build/
+*.dist/
+*.onefile-build/
+nuitka-crash-report.xml
+
+# Frontend (Node / Vite / TypeScript)
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+npm-debug.log*
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+.env
+.env.*
